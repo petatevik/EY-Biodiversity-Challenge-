@@ -31,3 +31,6 @@ y_train.csv
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Reproducible local outputs (preserve the original results/ folder)
+generated/
