@@ -1,1 +1,49 @@
-This project outlines an end-to-end machine learning pipeline developed for the EY Biodiversity Challenge to predict the presence or non-presence of frog species across Southeastern Australia. In the first phase, geographical coordinates from training and test datasets are linked to cloud-based satellite data from Microsoft's Planetary Computer STAC API. Global TerraClimate data is spatially and temporally sliced to Southeastern Australia between November 2017 and November 2019, allowing for the extraction of temporal median values across six essential environmental variables: solar radiation (srad), vapor pressure (vap), maximum temperature (tmax), minimum temperature (tmin), precipitation (ppt), and soil moisture (soil). The second phase focuses on data cleaning and exploratory analysis, where missing numeric values caused by satellite grid gaps are resolved using mean imputation. Class distributions are checked—revealing a split of roughly 60% presence to 40% absence—and all metadata including IDs, latitudes, and longitudes are dropped to isolate the predictor variables and prevent data leakage. The final phase evaluates three machine learning architectures using an 80/20 stratified validation split. While the baseline Logistic Regression model achieves an F1-score of 0.7678 and the mathematically optimized XGBoost classifier hits a validation F1-score of 0.8217, the Random Forest ensemble model is selected as the final "Champion Model". Even though its internal validation score is 0.8069, the Random Forest model demonstrates superior robustness in identifying species absence and secures the top performance with a Public Score of 0.8765 on the Zindi leaderboard, where it is serialized and saved as best_frog_model.pkl.
+# EY Biodiversity Challenge
+
+An end-to-end geospatial machine learning project predicting the presence or non-presence of frog species across southeastern Australia using environmental and climate variables.
+
+## Project workflow
+
+1. **Geospatial feature extraction:** link training and test coordinates to TerraClimate data accessed via Microsoft's Planetary Computer STAC API.
+2. **Environmental features:** extract temporal medians over November 2017–November 2019 for the target region.
+3. **Data preparation:** handle missing numeric values with mean imputation and exclude raw identifiers and coordinates from predictor features.
+4. **Model comparison:** compare logistic regression, XGBoost and random forest with an 80/20 stratified validation split.
+5. **Submission:** choose and serialize the final model for the Zindi challenge.
+
+### Features
+
+| Variable | Description |
+| --- | --- |
+| srad | Solar radiation |
+| vap | Vapor pressure |
+| tmax | Maximum temperature |
+| tmin | Minimum temperature |
+| ppt | Precipitation |
+| soil | Soil moisture |
+
+## Recorded model performance
+
+| Model | Internal validation F1 score | Public leaderboard score |
+| --- | ---: | ---: |
+| Logistic regression | 0.7678 | — |
+| XGBoost | **0.8217** | — |
+| Random forest (selected for submission) | 0.8069 | **0.8765** |
+
+XGBoost obtained the highest reported internal validation F1 score. Random forest was selected for the final submission and recorded a public leaderboard score of 0.8765. These figures are from the original project documentation; the experiments have not been rerun for this README. Internal F1 and leaderboard scores are presented separately because the evaluation settings differ.
+
+## Project materials
+
+[Download the original EY Biodiversity Challenge archive](EY%20Biodiversity%20Challenge.zip) to inspect the implementation and supporting materials.
+
+The original project documentation identifies the serialized final model as `best_frog_model.pkl`. Only load serialized Python models from sources you trust.
+
+## Skills demonstrated
+
+- Geospatial data processing and climate feature engineering
+- Data cleaning and exploratory analysis
+- Supervised learning, ensemble models and model evaluation
+- Reproducible competition workflow and model selection
+
+## Limitations
+
+A random stratified split does not guarantee spatial independence. Future work could use spatially blocked validation and fit preprocessing exclusively within each training fold to assess generalization to unseen regions. These are proposed improvements, not claims about experiments already performed.
