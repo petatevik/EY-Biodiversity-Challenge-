@@ -1,0 +1,33 @@
+# IDE configuration
+.idea/
+.vscode/
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Trained machine learning models
+*.pkl
+*.joblib
+
+# Generated intermediate datasets
+train_with_features.csv
+test_with_features.csv
+X_train_cleaned.csv
+X_test_cleaned.csv
+y_train.csv
+
+# Environment variables
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db
