@@ -1,3 +1,7 @@
+![EY Biodiversity Challenge — geospatial machine learning](docs/project_cover.png)
+
+*Recorded results: 0.8217 validation F1 (XGBoost) and 0.8765 public leaderboard score (random forest).*
+
 # EY Biodiversity Challenge
 
 A geospatial machine learning project predicting the presence or non-presence of frog species across southeastern Australia using environmental and climate variables.
